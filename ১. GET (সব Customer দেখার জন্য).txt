@@ -1,0 +1,66 @@
+১. GET (সব Customer দেখার জন্য)
+GET
+URL:
+http://localhost/api_testing/api/customers.php
+Body: কিছু দিতে হবে না।
+২. GET (একটি Customer দেখার জন্য)
+GET
+URL:
+http://localhost/api_testing/api/customers.php?id=1
+Body: কিছু দিতে হবে না।
+৩. POST (নতুন Customer Insert)
+POST
+URL:
+http://localhost/api_testing/api/customers.php
+Body → raw → JSON:
+{
+  "customer_name": "Karim",
+  "number": "01712345678",
+  "product_1": "Shirt",
+  "product_2": "Shoes"
+}
+৪. PUT (সব তথ্য Update)
+PUT
+URL:
+http://localhost/api_testing/api/customers.php
+Body → raw → JSON:
+{
+  "customer_id": 1,
+  "customer_name": "Rahim",
+  "number": "01812345678",
+  "product_1": "Pant",
+  "product_2": "Watch"
+}
+এখানে customer_id দিয়ে কোন Customer Update করবে তা নির্ধারণ করবে।
+৫. PATCH (নির্দিষ্ট তথ্য Update)
+PATCH
+URL:
+http://localhost/api_testing/api/customers.php?id=1
+Body → raw → JSON:
+{
+  "product_1": "Jacket"
+}
+শুধু product_1 পরিবর্তন হবে। বাকি তথ্য অপরিবর্তিত থাকবে।
+৬. DELETE (Customer Delete)
+DELETE
+URL:
+http://localhost/api_testing/api/customers.php?id=1
+Body: কিছু দিতে হবে না।
+Negative Testing (ভুল ইনপুট দিয়ে পরীক্ষা)
+Method	কী ভুল করবে	Expected Result
+GET	?id=999	Record not found*
+POST	customer_name বাদ দেবে	400 Error
+PUT	customer_id বাদ দেবে	400 Error
+PATCH	ভুল field পাঠাবে	400 Error
+DELETE	?id=999	404 Error
+অন্য Method	যেমন HEAD	405 Error
+*তোমার বর্তমান GET কোডে নির্দিষ্ট ID দিয়ে GET করার ব্যবস্থা নেই। তাই ?id=999 দিলেও সব Customer দেখাবে। GET single ও GET not-found পরীক্ষা করতে চাইলে কোডে ছোট পরিবর্তন লাগবে।
+এক নজরে মনে রাখো
+Method	URL-এ ID	Body
+GET All	না	না
+GET Single	?id=1	না
+POST	না	সব তথ্য
+PUT	না	ID + সব তথ্য
+PATCH	?id=1	শুধু পরিবর্তিত তথ্য
+DELETE	?id=1	না
+গুরুত্বপূর্ণ: সব Request-এর জন্য Postman-এর Body নির্বাচন করবে raw → JSON। GET ও DELETE-এর ক্ষেত্রে Body লাগবে না।
